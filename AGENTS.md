@@ -8,13 +8,11 @@ metrics, and anonymous AI insights.
 ## Architecture
 Full-stack monorepo with three top-level areas:
 
-- `backend/` — Java 21 / Spring Boot REST API (Maven)
-  - Package root: `com.health_data_analysis.backend`
-  - Layers: `controller` → `service` → `repository` (JPA)
-  - DTOs in `dto/`, domain entity in `model/`
-  - Custom errors in `exception/` with a `GlobalExceptionHandler`
-  - Flyway migrations in `src/main/resources/db/migration/`
-  - Config: `src/main/resources/application.yaml`
+- `backend/` — Python 3.12 / FastAPI REST API (uv)
+  - Application entry point: `app/main.py`
+  - Dependencies and lockfile: `pyproject.toml`, `uv.lock`
+  - Tests in `tests/`
+  - Linux deployment: `Dockerfile`
 - `frontend/` — React + TypeScript SPA (Vite)
   - API layer in `src/api/` (typed client)
   - Reusable components in `src/components/`
@@ -25,22 +23,11 @@ Full-stack monorepo with three top-level areas:
 ## Directory Map
 ```text
 health-data-analysis/
-├── backend/                          # Spring Boot API (Maven wrapper included)
-│   ├── pom.xml
-│   ├── mvnw / mvnw.cmd
-│   └── src/
-│       ├── main/java/com/health_data_analysis/backend/
-│       │   ├── BackendApplication.java
-│       │   ├── controller/UserController.java
-│       │   ├── dto/UserRequest.java, UserResponse.java
-│       │   ├── exception/ (GlobalExceptionHandler, DuplicateResourceException, NotFoundException)
-│       │   ├── model/User.java
-│       │   ├── repository/UserRepository.java
-│       │   └── service/UserService.java
-│       ├── main/resources/
-│       │   ├── application.yaml
-│       │   └── db/migration/V1__create_users.sql   # Flyway
-│       └── test/java/...            # BackendApplicationTests, UserControllerTest
+├── backend/                          # FastAPI backend (uv)
+│   ├── app/main.py
+│   ├── pyproject.toml, uv.lock
+│   ├── Dockerfile
+│   └── tests/
 ├── frontend/                         # React + TS (Vite)
 │   ├── package.json
 │   ├── vite.config.ts

@@ -13,9 +13,9 @@ $onCtrlC = {
 }
 $null = Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action $onCtrlC
 
-Write-Host "Starting backend (Spring Boot on :8080)..." -ForegroundColor Cyan
+Write-Host "Starting backend (FastAPI on :8080)..." -ForegroundColor Cyan
 $procs += Start-Process -FilePath "cmd.exe" `
-    -ArgumentList "/c", "cd /d `"$root\backend`" && mvnw.cmd spring-boot:run" `
+    -ArgumentList "/c", "cd /d `"$root\backend`" && uv run fastapi dev app/main.py --host 127.0.0.1 --port 8080" `
     -PassThru -NoNewWindow
 
 Write-Host "Starting frontend (Vite on :5173)..." -ForegroundColor Cyan
