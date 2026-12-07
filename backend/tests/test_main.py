@@ -3,7 +3,7 @@ from collections.abc import Generator
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.database import get_session
+from app.api.deps import get_session
 from app.main import app
 
 client = TestClient(app)

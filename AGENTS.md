@@ -10,6 +10,9 @@ Full-stack monorepo with three top-level areas:
 
 - `backend/` — Python 3.12 / FastAPI REST API (uv)
   - Application entry point: `app/main.py`
+  - API routes and dependencies: `app/api/`
+  - Database setup: `app/core/database.py`
+  - Alembic migrations: `app/alembic/`
   - Dependencies and lockfile: `pyproject.toml`, `uv.lock`
   - Tests in `tests/`
   - Linux deployment: `Dockerfile`
@@ -24,7 +27,11 @@ Full-stack monorepo with three top-level areas:
 ```text
 health-data-analysis/
 ├── backend/                          # FastAPI backend (uv)
-│   ├── app/main.py
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/                      # API router, dependencies, and routes
+│   │   ├── core/database.py
+│   │   └── alembic/                  # Database migrations
 │   ├── pyproject.toml, uv.lock
 │   ├── Dockerfile
 │   └── tests/
