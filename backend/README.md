@@ -63,3 +63,9 @@ health check.
   measurement-time order.
 
 Passwords supplied during JSON user creation are stored as salted scrypt hashes.
+
+CSV uploads currently support Samsung Health heart-rate exports. Valid rows are
+added to `health_metrics` using `start_time` (converted to UTC with
+`time_offset`), `heart_rate`, and the source label `Samsung Health`; invalid
+data rows are skipped, while an unsupported metric type is rejected. The
+original CSV bytes are retained.

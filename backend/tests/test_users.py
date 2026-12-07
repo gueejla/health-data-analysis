@@ -4,12 +4,23 @@ from datetime import UTC, datetime
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.engine import Engine
-from sqlmodel import Session, SQLModel, create_engine, select
 from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine, select
 
 from app.api.deps import get_session
 from app.main import app
 from app.models import HealthData, HealthMetric, User
+
+HEART_RATE_CSV = (
+    b"com.samsung.shealth.tracker.heart_rate,7006011,3\n"
+    b"source,com.samsung.health.heart_rate.start_time,"
+    b"com.samsung.health.heart_rate.time_offset,"
+    b"com.samsung.health.heart_rate.heart_rate\n"
+    b",2026-07-22 18:50:12.000,UTC-0500,110.0\n"
+    b",2026-07-22 19:00:21.000,UTC-0500,104.0\n"
+    b",not-a-time,UTC-0500,99.0\n"
+    b",2026-07-22 19:20:20.000,UTC-0500,not-a-number\n"
+)
 
 
 @pytest.fixture
@@ -105,7 +116,7 @@ def test_combined_registration_stores_csv(client: TestClient, database: Engine) 
     response = client.post(
         "/api/v1/users",
         data={"username": "alice"},
-        files={"file": ("health.CSV", b"date,steps\n2026-12-01,123", "text/csv")},
+        files={"file": ("health.CSV", HEART_RATE_CSV, "text/csv")},
     )
 
     assert response.status_code == 201
@@ -116,8 +127,29 @@ def test_combined_registration_stores_csv(client: TestClient, database: Engine) 
         health_data = session.exec(
             select(HealthData).where(HealthData.user_id == user.id),
         ).one()
-        assert health_data.raw_csv == b"date,steps\n2026-12-01,123"
+        assert health_data.raw_csv == HEART_RATE_CSV
         assert health_data.status == "PENDING"
+        metrics = session.exec(
+            select(HealthMetric).where(
+                HealthMetric.health_data_id == health_data.id,
+            ),
+        ).all()
+        assert len(metrics) == 2
+        assert [metric.value for metric in metrics] == [110.0, 104.0]
+        assert [metric.source for metric in metrics] == [
+            "Samsung Health",
+            "Samsung Health",
+        ]
+
+    response_metrics = client.get("/api/v1/users/alice/health-data/metrics")
+    assert [metric["metricType"] for metric in response_metrics.json()] == [
+        "heart_rate",
+        "heart_rate",
+    ]
+    measured_at = datetime.fromisoformat(
+        response_metrics.json()[0]["measuredAt"],
+    )
+    assert measured_at == datetime(2026, 7, 22, 23, 50, 12, tzinfo=UTC)
 
 
 @pytest.mark.parametrize(
@@ -154,6 +186,23 @@ def test_malformed_multipart_returns_structured_upload_error(
     assert response.json()["message"] == "File must be a non-empty CSV"
 
 
+def test_unsupported_metric_type_does_not_create_user(client: TestClient) -> None:
+    unsupported_csv = HEART_RATE_CSV.replace(
+        b"tracker.heart_rate",
+        b"tracker.step_count",
+        1,
+    )
+    response = client.post(
+        "/api/v1/users",
+        data={"username": "alice"},
+        files={"file": ("steps.csv", unsupported_csv, "text/csv")},
+    )
+
+    assert response.status_code == 400
+    assert response.json()["message"] == "Unsupported metric type: step_count"
+    assert client.get("/api/v1/users/alice").status_code == 404
+
+
 def test_health_data_upload_conflict_and_ordered_metrics(
     client: TestClient,
     database: Engine,
@@ -161,7 +210,7 @@ def test_health_data_upload_conflict_and_ordered_metrics(
     client.post("/api/v1/users", json={"username": "alice"})
     upload = client.post(
         "/api/v1/users/alice/health-data",
-        files={"file": ("health.csv", b"date,steps\n2026-12-01,123", "text/csv")},
+        files={"file": ("health.csv", HEART_RATE_CSV, "text/csv")},
     )
 
     assert upload.status_code == 201
@@ -171,7 +220,7 @@ def test_health_data_upload_conflict_and_ordered_metrics(
 
     conflict = client.post(
         "/api/v1/users/alice/health-data",
-        files={"file": ("second.csv", b"date,steps\n2026-12-02,456", "text/csv")},
+        files={"file": ("second.csv", HEART_RATE_CSV, "text/csv")},
     )
     assert conflict.status_code == 409
 
@@ -199,8 +248,14 @@ def test_health_data_upload_conflict_and_ordered_metrics(
 
     metrics = client.get("/api/v1/users/alice/health-data/metrics")
     assert metrics.status_code == 200
-    assert [metric["metricType"] for metric in metrics.json()] == ["steps", "sleep"]
-    assert metrics.json()[0]["attributes"] == {"unit": "count"}
+    assert [metric["metricType"] for metric in metrics.json()] == [
+        "heart_rate",
+        "heart_rate",
+        "steps",
+        "sleep",
+    ]
+    assert metrics.json()[0]["value"] == 110.0
+    assert metrics.json()[2]["attributes"] == {"unit": "count"}
 
 
 def test_metrics_empty_for_existing_user_and_unknown_user_is_not_found(

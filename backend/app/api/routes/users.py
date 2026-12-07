@@ -1,5 +1,5 @@
-from collections.abc import Sequence
 import json
+from collections.abc import Sequence
 
 from fastapi import APIRouter, Depends, Request
 from pydantic import ValidationError
@@ -17,6 +17,11 @@ from app.schemas import (
     HealthMetricResponse,
     UserCreate,
     UserResponse,
+)
+from app.services.samsung_health import (
+    HealthDataCsvError,
+    ParsedHealthMetric,
+    parse_samsung_health_csv,
 )
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -83,6 +88,7 @@ async def create_user(
         try:
             user_data = _validate_user({"username": form.get("username")})
             raw_csv = await _read_csv(form.get("file"))
+            metrics = _parse_health_metrics(raw_csv)
             _ensure_username_available(session, user_data.username)
 
             user = User(username=user_data.username)
@@ -96,8 +102,7 @@ async def create_user(
                     user_id=user.id,
                     status="PENDING",
                 )
-                session.add(health_data)
-                session.commit()
+                _save_health_data(session, health_data, metrics)
                 session.refresh(user)
             except IntegrityError as exc:
                 session.rollback()
@@ -139,15 +144,14 @@ async def upload_health_data(
     form = await _parse_multipart_form(request)
     try:
         raw_csv = await _read_csv(form.get("file"))
+        metrics = _parse_health_metrics(raw_csv)
         health_data = HealthData(
             raw_csv=raw_csv,
             user_id=user.id,
             status="PENDING",
         )
         try:
-            session.add(health_data)
-            session.commit()
-            session.refresh(health_data)
+            _save_health_data(session, health_data, metrics)
         except IntegrityError as exc:
             session.rollback()
             _raise_integrity_conflict(exc, username)
@@ -242,6 +246,39 @@ def _invalid_file_error() -> APIError:
         "Bad Request",
         "File must be a non-empty CSV",
     )
+
+
+def _parse_health_metrics(raw_csv: bytes) -> list[ParsedHealthMetric]:
+    try:
+        return parse_samsung_health_csv(raw_csv)
+    except HealthDataCsvError as exc:
+        raise APIError(400, "Bad Request", str(exc)) from exc
+
+
+def _save_health_data(
+    session: Session,
+    health_data: HealthData,
+    metrics: list[ParsedHealthMetric],
+) -> None:
+    session.add(health_data)
+    session.flush()
+    if health_data.id is None:
+        raise RuntimeError("Database did not assign a health-data ID")
+
+    session.add_all(
+        [
+            HealthMetric(
+                health_data_id=health_data.id,
+                metric_type=metric.metric_type,
+                source=metric.source,
+                measured_at=metric.measured_at,
+                value=metric.value,
+            )
+            for metric in metrics
+        ],
+    )
+    session.commit()
+    session.refresh(health_data)
 
 
 def _get_user(session: Session, username: str) -> User:
