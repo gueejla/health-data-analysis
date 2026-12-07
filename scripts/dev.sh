@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 echo "Starting backend (FastAPI on :8080)..."
-(cd backend && uv run fastapi dev app/main.py --host 127.0.0.1 --port 8080) &
+(cd backend && uv run fastapi dev --host 127.0.0.1 --port 8080) &
 BACKEND_PID=$!
 
 echo "Starting frontend (Vite on :5173)..."

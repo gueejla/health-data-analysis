@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { getHealthMetrics, getUser } from '@/api/users'
-import type { HealthMetric, User } from '@/api/types'
+import { getHealthMetrics, getUser } from '@/apis/users'
+import type { HealthMetric, User } from '@/apis/types'
 import type { FormEvent } from 'react'
 
 export default function Dashboard() {

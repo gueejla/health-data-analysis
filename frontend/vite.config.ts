@@ -6,7 +6,7 @@ import path from 'path'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    proxy: { '/api-v1': 'http://localhost:8080' },
+    proxy: { '/api/v1': 'http://localhost:8080' },
     open: 'index.html',
   },
   root: 'src',

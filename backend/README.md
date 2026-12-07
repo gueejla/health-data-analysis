@@ -52,3 +52,14 @@ docker run --rm -p 8080:8080 health-data-analysis-api
 
 The container listens on port 8080. The `/health` endpoint can be used for a basic
 health check.
+
+## Implemented API routes
+
+- `POST /api/v1/users` creates a user from JSON or registers a user with a CSV
+  upload using multipart form data.
+- `GET /api/v1/users/{username}` retrieves a user.
+- `POST /api/v1/users/{username}/health-data` uploads one CSV for an existing user.
+- `GET /api/v1/users/{username}/health-data/metrics` lists metrics in
+  measurement-time order.
+
+Passwords supplied during JSON user creation are stored as salted scrypt hashes.

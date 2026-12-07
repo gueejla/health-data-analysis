@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { generateUsername } from '@/api/username'
-import { registerUserWithCsv } from '@/api/users'
-import type { User } from '@/api/types'
+import { generateUsername } from '@/apis/username'
+import { registerUserWithCsv } from '@/apis/users'
+import type { User } from '@/apis/types'
 
 export default function Register() {
   const [username, setUsername] = useState('')

@@ -1,4 +1,4 @@
-const BASE = '/api-v1'
+const BASE = '/api/v1'
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const isFormData = options.body instanceof FormData
