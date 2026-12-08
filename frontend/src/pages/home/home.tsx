@@ -232,17 +232,17 @@ export default function Home() {
               {
                 num: '01',
                 title: 'Export Your Data',
-                desc: 'Open Samsung Health → Settings → Download Data. Choose your date range. Save the ZIP file locally.',
+                desc: 'Open Samsung Health → Settings → Download Data. Choose your date range. Save the ZIP file on your device.',
               },
               {
                 num: '02',
                 title: 'Drag & Drop',
-                desc: 'Click upload, drop your ZIP file. An anonymous identifier is generated for your data, enabling secure insights.',
+                desc: 'On Sign Up, drop your ZIP file (or upload individual CSVs from the ZIP) for analysis. An anonymous identifier is generated for your data, enabling secure insights.',
               },
               {
                 num: '03',
                 title: 'Explore & Act',
-                desc: 'Browse dashboards, compare metrics, spot trends. Enable AI insights for deeper analysis. Export charts or reports to share with providers.',
+                desc: 'Using your anonymous identifier: view your dashboard, compare metrics, spot trends. Enable AI insights for deeper analysis. Export charts or reports to share with providers.',
               },
             ].map((step, i) => (
               <li key={i} className="relative pl-12 pb-8 md:pb-0">
@@ -272,7 +272,7 @@ export default function Home() {
           and open source.
         </p>
         <a
-          href="#"
+          href="/register"
           className="inline-flex items-center gap-2 px-8 py-3.5 text-base font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
         >
           Start Your Analysis

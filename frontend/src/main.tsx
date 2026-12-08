@@ -7,6 +7,7 @@ import Dashboard from '@/pages/dashboard/dashboard'
 import Register from '@/pages/register/register'
 import NotFound from '@/pages/notFound/notFound'
 import About from './pages/about/about'
+import Privacy from './pages/privacy/privacy'
 import '@/index.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="register" element={<Register />} />
           <Route path="about" element={<About />} />
+          <Route path="privacy" element={<Privacy />} />
           <Route path="index.html" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>

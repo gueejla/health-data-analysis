@@ -19,42 +19,44 @@ export default function About() {
             Why This Exists
           </h2>
           <div className="space-y-4 text-gray-600 leading-relaxed">
-            <p>...</p>
+            <p> We could not find a existing, easy-to-use and secure tool
+              to provide in-depth health data analysis, so we decided to create it!
+              Rather than rely solely on proprietary systems and data sets to get your
+              health insights, simply export your data here and you can get more
+              advanced and thorough information while keeping control of your data with
+              an anonymous username!
+            </p>
           </div>
         </section>
 
-        {/* Principles */}
+
+        {/* Suspicious? */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Design Principles
+            What's the catch?
           </h2>
-          <dl className="space-y-6">
-            <div className="border-l-2 border-gray-200 pl-4">
-              <dt className="font-semibold text-gray-900">
-                Anonymous Insights
-              </dt>
-              <dd className="text-gray-600 mt-1">...</dd>
-            </div>
-            <div className="border-l-2 border-gray-200 pl-4">
-              <dt className="font-semibold text-gray-900">Source-agnostic</dt>
-              <dd className="text-gray-600 mt-1">...</dd>
-            </div>
-            <div className="border-l-2 border-gray-200 pl-4">
-              <dt className="font-semibold text-gray-900">Open source</dt>
-              <dd className="text-gray-600 mt-1">
-                MIT-licensed...
-                <a href="#" className="text-blue-600 hover:underline">
-                  GitHub →
-                </a>
-              </dd>
-            </div>
-            <div className="border-l-2 border-gray-200 pl-4">
-              <dt className="font-semibold text-gray-900">
-                No business model on your data
-              </dt>
-              <dd className="text-gray-600 mt-1">...</dd>
-            </div>
-          </dl>
+          <div className="space-y-4 text-gray-600 leading-relaxed">
+            <p> Mostly that this site is an open-source educational resource,
+              and although your data is secure here, the site itself may not outlive
+              some of the providers of the health metrics (such as a company like Samsung).
+              Up to a certain scale, it should not be overly costly to run this site and we
+              believe the usefulness of it far exceeds said cost. Should this change, all efforts
+              will be made to communicate any changes well before they occur. Thank you for
+              trying it out! :)
+            </p>
+          </div>
+        </section>
+
+        {/* Privacy */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            Our Privacy Policy
+          </h2>
+          <div className="space-y-4 text-gray-600 leading-relaxed">
+            <a href="/privacy" className="hover:underline font-medium">
+              Read more here.
+            </a>
+          </div>
         </section>
 
         {/* License */}
@@ -62,7 +64,7 @@ export default function About() {
           <h2 className="text-2xl font-bold text-gray-900 mb-4">License</h2>
           <p className="text-gray-600">
             Health Data Analysis is released under the{' '}
-            <a href="#" className="text-blue-600 hover:underline font-medium">
+            <a href="https://github.com/gueejla/health-data-analysis/blob/main/LICENSE" className="text-blue-600 hover:underline font-medium">
               MIT License
             </a>
             .

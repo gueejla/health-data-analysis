@@ -10,7 +10,7 @@ export default function Footer() {
             >
               GitHub
             </a>
-            <a href="#" className="hover:text-gray-900 transition-colors">
+            <a href="/privacy" className="hover:text-gray-900 transition-colors">
               Privacy
             </a>
             <a href="/about" className="hover:text-gray-900 transition-colors">
