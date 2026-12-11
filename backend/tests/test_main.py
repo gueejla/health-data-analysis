@@ -21,7 +21,7 @@ def test_root_status() -> None:
 
     assert response.status_code == 200
     assert response.json() == {
-        "name": "health-data-analysis-api",
+        "name": "yourhealth-yourdata-api",
         "status": "ok",
     }
 

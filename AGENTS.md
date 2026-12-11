@@ -1,4 +1,4 @@
-# AGENTS.md — health-data-analysis
+# AGENTS.md — Your Health Your Data
 
 ## Project Overview
 A direct and simple way to analyze health data from various sources
@@ -25,7 +25,7 @@ Full-stack monorepo with three top-level areas:
 
 ## Directory Map
 ```text
-health-data-analysis/
+yourhealth-yourdata/
 ├── backend/                          # FastAPI backend (uv)
 │   ├── app/
 │   │   ├── main.py

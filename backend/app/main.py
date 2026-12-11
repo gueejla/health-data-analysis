@@ -7,8 +7,8 @@ from app.api.main import api_router
 from app.core.exceptions import APIError
 
 app = FastAPI(
-    title="Health Data Analysis API",
-    description="Backend API for health data analysis.",
+    title="Your Health Your Data API",
+    description="Backend API for Your Health Your Data.",
     version="0.1.0",
 )
 app.include_router(api_router)

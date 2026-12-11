@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-6 text-sm text-gray-500">
             <a
-              href="https://github.com/gueejla/health-data-analysis"
+              href="https://github.com/gueejla/yourhealth-yourdata"
               className="hover:text-gray-900 transition-colors"
             >
               GitHub

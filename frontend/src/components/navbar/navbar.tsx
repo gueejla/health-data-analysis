@@ -4,7 +4,7 @@ export default function NavBar() {
   return (
     <div className="flex items-center justify-between bg-teal-100/50 drop-shadow-md">
       <a href="/" className="text-xl font-bold text-gray-700 px-20">
-        Health Data Analysis
+        Your Health Your Data
       </a>
       <nav className="p-7 flex gap-4">
         <NavLink

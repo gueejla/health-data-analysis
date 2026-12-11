@@ -10,7 +10,7 @@ router = APIRouter(tags=["status"])
 
 @router.get("/")
 def read_root() -> dict[str, str]:
-    return {"name": "health-data-analysis-api", "status": "ok"}
+    return {"name": "yourhealth-yourdata-api", "status": "ok"}
 
 
 @router.get("/health")

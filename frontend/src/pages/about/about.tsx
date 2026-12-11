@@ -5,7 +5,7 @@ export default function About() {
         {/* Hero */}
         <header className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">
-            About Health Data Analysis
+            About Your Health Your Data
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
             A privacy-first, open-source tool to help you understand your own
@@ -63,8 +63,8 @@ export default function About() {
         <section className="pt-8 border-t border-gray-100">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">License</h2>
           <p className="text-gray-600">
-            Health Data Analysis is released under the{' '}
-            <a href="https://github.com/gueejla/health-data-analysis/blob/main/LICENSE" className="text-blue-600 hover:underline font-medium">
+            Your Health Your Data is released under the{' '}
+            <a href="https://github.com/gueejla/yourhealth-yourdata/blob/main/LICENSE" className="text-blue-600 hover:underline font-medium">
               MIT License
             </a>
             .

@@ -46,8 +46,8 @@ uv run pytest
 Build and run the container from the `backend` directory:
 
 ```sh
-docker build -t health-data-analysis-api .
-docker run --rm -p 8080:8080 health-data-analysis-api
+docker build -t yourhealth-yourdata-api .
+docker run --rm -p 8080:8080 yourhealth-yourdata-api
 ```
 
 The container listens on port 8080. The `/health` endpoint can be used for a basic

@@ -451,7 +451,7 @@ wheels = [
 ]
 
 [[package]]
-name = "health-data-analysis-backend"
+name = "yourhealth-yourdata-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

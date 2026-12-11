@@ -7,7 +7,7 @@ export default function Privacy() {
             Privacy
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-            What does Health Data Analysis do with the data you provide?
+            What does Your Health Your Data do with the data you provide?
           </p>
         </header>
 
@@ -71,7 +71,7 @@ export default function Privacy() {
               so ask that operator how your data is handled, retained, and
               protected. Review the project source on{' '}
               <a
-                href="https://github.com/gueejla/health-data-analysis"
+                href="https://github.com/gueejla/yourhealth-yourdata"
                 className="text-blue-600 hover:underline"
               >
                 GitHub
